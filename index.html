@@ -114,19 +114,17 @@
     <section id="watch" class="spread" hidden>
       <div class="movie paper">
         <div id="player"></div>
+        <a id="open-video" target="_blank" rel="noopener noreferrer">영상이 안 나올 때만 눌러요 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <div class="watch-details">
-        <div class="watch-info">
-          <span class="badge" id="video-number"></span>
-          <a id="open-video" target="_blank" rel="noopener noreferrer">새 창에서 보기 <svg class="icon"><use href="#external"/></svg></a>
-        </div>
+        <span class="badge" id="video-number"></span>
         <h1 tabindex="-1"></h1>
         <p id="safety" hidden></p>
         <h2 id="role-prompt">누구 입장에서 쓸까요?</h2>
         <div id="roles" role="group" aria-labelledby="role-prompt"></div>
         <div class="actions">
-          <button data-step="1"><svg class="icon back"><use href="#arrow"/></svg>다시 고르기</button>
-          <button class="primary" data-step="3">다 봤어요<svg class="icon"><use href="#arrow"/></svg></button>
+          <button type="button" data-step="1"><svg class="icon back"><use href="#arrow"/></svg>다시 고르기</button>
+          <button type="button" class="primary" data-step="3">다 봤어요<svg class="icon"><use href="#arrow"/></svg></button>
         </div>
       </div>
     </section>
@@ -143,8 +141,8 @@
         <p>마음 낱말을 여러 개 골라도 돼요.</p>
         <div id="feelings" role="group" aria-labelledby="feeling-prompt"></div>
         <div class="actions">
-          <button data-step="2"><svg class="icon back"><use href="#arrow"/></svg>다시 보기</button>
-          <button class="primary" data-step="4">일기 쓰기<svg class="icon"><use href="#arrow"/></svg></button>
+          <button type="button" data-step="2"><svg class="icon back"><use href="#arrow"/></svg>다시 보기</button>
+          <button type="button" class="primary" data-step="4">일기 쓰기<svg class="icon"><use href="#arrow"/></svg></button>
         </div>
       </div>
     </section>
@@ -171,8 +169,8 @@
         <h2>문장 시작하기</h2>
         <div id="starters" class="tools"></div>
         <div class="actions">
-          <button data-step="3"><svg class="icon back"><use href="#arrow"/></svg>생각 열기</button>
-          <button class="primary" data-step="5">완성하기<svg class="icon"><use href="#arrow"/></svg></button>
+          <button type="button" data-step="3"><svg class="icon back"><use href="#arrow"/></svg>생각 열기</button>
+          <button type="button" class="primary" data-step="5">완성하기<svg class="icon"><use href="#arrow"/></svg></button>
         </div>
       </aside>
     </section>
@@ -194,8 +192,8 @@
       <div class="photo-actions">
         <p><svg class="icon"><use href="#camera"/></svg>이 화면을 사진으로 찍어 선생님께 보내요</p>
         <div class="actions">
-          <button data-step="4"><svg class="icon"><use href="#pen"/></svg>고치기</button>
-          <button class="primary" id="restart"><svg class="icon"><use href="#plus"/></svg>새 일기 쓰기</button>
+          <button type="button" data-step="4"><svg class="icon"><use href="#pen"/></svg>고치기</button>
+          <button type="button" class="primary" id="restart"><svg class="icon"><use href="#plus"/></svg>새 일기 쓰기</button>
         </div>
       </div>
     </section>
@@ -203,11 +201,11 @@
 
   <dialog id="reset-dialog" aria-labelledby="reset-title">
     <h2 id="reset-title">새 일기를 쓸까요?</h2>
-    <p>지금 쓴 글과 메모는 지워져요.<br>이름과 번호는 남겨 둘게요.</p>
-    <form method="dialog" class="actions">
-      <button value="cancel" autofocus>취소</button>
-      <button value="reset" class="primary">새로 쓰기</button>
-    </form>
+    <p>지금 쓴 글과 메모는 지워져요. <br>이름과 번호는 남겨 둘게요.</p>
+    <div class="actions">
+      <button type="button" value="cancel" autofocus>취소</button>
+      <button type="button" value="reset" class="primary">새로 쓰기</button>
+    </div>
   </dialog>
 </body>
 </html>

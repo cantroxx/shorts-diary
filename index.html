@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <title>쇼츠 일기장 · 쇼츠 이어쓰기 일기</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/videos.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6" stroke-width="3"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 15 18 12 21Z"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20Z M14 6l4 4M4 16l4 4"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Z" fill="#ffdf70"/><path d="M10 21h4m-2-4v-6L9 8m3 3 3-3"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M11 5H4v15h15v-7m-9 1L21 3m-8 0h8v8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 5a1 1 0 0 1 1.5-.85l11 7a1 1 0 0 1 0 1.7l-11 7A1 1 0 0 1 7 19Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pencil-pal" viewBox="0 0 120 100">
+      <g stroke="#39322e" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M9 92q9-6 17-2t17 0 22-1" fill="none"/>
+        <g transform="translate(39 84) rotate(36)">
+          <path d="M-15-22v-60q0-10 10-10H5q10 0 10 10v60L0 1Z" fill="#ffdc64"/>
+          <path d="M8-69h6v48H8z" fill="#ffb236" stroke="none"/>
+          <path d="M-15-74v-9q0-9 10-9H5q10 0 10 9v9Z" fill="#ff948c"/>
+          <path d="M-6-87h8" stroke="white"/>
+          <rect x="-16" y="-77" width="32" height="10" rx="3" fill="#91daca"/>
+          <path d="M-15-22q4-8 10 0 5-9 10 0 6-8 10 0L0 1Z" fill="#ffedcf"/>
+          <path d="m-5-7 10 .4-5 8Z" fill="#39322e"/>
+          <path d="M-7-53v3m13-3v3m-10 4q3.5 5 7 0" fill="none"/>
+          <path d="M-11-45h2m16 0h2" stroke="#f58c74" stroke-width="4"/>
+          <path d="M-10-62v5" stroke="white"/>
+        </g>
+        <path d="M21 27q2 10 10 12-8 2-10 12-2-10-10-12 8-2 10-12Z" fill="#ffcc43" stroke-width="2.2"/>
+        <path d="M99 62q2 9 9 10-7 2-9 10-2-8-9-10 7-1 9-10Z" fill="#ff9985" stroke-width="2.2"/>
+        <path d="m40 26-4-8m15 5 1-8" stroke="#16816c"/>
+      </g>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="10" fill="#ffda54" stroke="#975316"/>
+      <path d="M20 2v4m0 28v4M2 20h4m28 0h4M7 7l3 3m20 20 3 3M7 33l3-3m20-20 3-3" stroke="#b46708" stroke-width="3"/>
+    </symbol>
+    <symbol id="cloud" viewBox="0 0 40 40">
+      <path d="M11 32a8 8 0 0 1-1-16 11 11 0 0 1 21 1 7.5 7.5 0 0 1-1 15Z" fill="#dae5f2" stroke="#475d74"/>
+    </symbol>
+    <symbol id="partly" viewBox="0 0 40 40">
+      <use href="#sun" width="27" height="27" x="12" y="1"/><use href="#cloud" width="34" height="34" y="6"/>
+    </symbol>
+    <symbol id="rain" viewBox="0 0 40 40">
+      <use href="#cloud" width="37" height="37" x="1" y="-5"/><path d="m11 29-3 6m13-6-3 7m13-7-3 6" stroke="#266fba" stroke-width="3"/>
+    </symbol>
+    <symbol id="snow" viewBox="0 0 40 40">
+      <g stroke="#2478ae" stroke-width="2.5">
+        <path id="flake" d="M20 2v36M15 6l5 5 5-5m-10 28 5-5 5 5"/>
+        <use href="#flake" transform="rotate(60 20 20)"/><use href="#flake" transform="rotate(-60 20 20)"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <g stroke="#322e2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-9 32 32)">
+            <rect x="45" y="19" width="13" height="11" rx="2" fill="#77cfb5"/>
+            <rect x="12" y="9" width="41" height="49" rx="6" fill="#fff"/>
+            <path d="M36 50v11l5-3 5 3V50Z" fill="#ff8b78"/>
+            <rect x="12" y="5" width="41" height="48" rx="6" fill="#ffda52"/>
+            <path d="M7 15h10M7 25h10M7 35h10M7 45h10m11-20v4m13-4v4m-10 5q3 5 7 0" fill="none"/>
+            <path d="M24 33h2m17 0h2" stroke="#ff9478" stroke-width="4"/>
+            <path d="M23 11h13" stroke="#fff6cd"/>
+          </g>
+        </svg>
+        <span>쇼츠 일기장</span>
+      </div>
+      <ol class="progress" aria-label="일기 쓰는 순서">
+        <li><b>1</b>고르기</li>
+        <li><b>2</b>보기</li>
+        <li><b>3</b>생각 열기</li>
+        <li><b>4</b>쓰기</li>
+        <li><b>5</b>완성</li>
+      </ol>
+    </div>
+  </header>
+  <p id="storage-warning" role="alert" hidden>이 기기에서는 임시 저장을 할 수 없어요. 새로고침하면 글이 사라져요.</p>
+
+  <main class="wrap">
+    <section id="pick" hidden>
+      <div class="intro">
+        <svg class="plane" viewBox="0 0 154 94" aria-hidden="true">
+          <path d="M3 54c38 64 96 19 64 7-26-10-18 47 31 0" fill="none" stroke="#81776b" stroke-width="2.5" stroke-dasharray="5 7" stroke-linecap="round"/>
+          <g stroke="#39322e" stroke-width="2.8" stroke-linejoin="round">
+            <path d="M72 27 147 8l-23 62-18-17-9 8-2-19Z" fill="#91e0cc"/>
+            <path d="m95 42 52-34-44 40-6 13Z" fill="#fff"/>
+            <path d="m97 61 6-13 4 6Z" fill="#379983"/>
+          </g>
+          <path d="m60 40 11 3M46 46l5 1m16 6 7 1" stroke="#ea866b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 tabindex="-1"><span class="marker">어떤 영상</span>을 볼까요?</h1>
+          <p>영상 속 주인공이 되어 일기를 써 봐요.</p>
+        </div>
+        <svg class="intro-pencil" aria-hidden="true"><use href="#pencil-pal"/></svg>
+      </div>
+      <div class="video-grid"></div>
+    </section>
+
+    <section id="watch" class="spread" hidden>
+      <div class="movie paper">
+        <div id="player"></div>
+      </div>
+      <div class="watch-details">
+        <div class="watch-info">
+          <span class="badge" id="video-number"></span>
+          <a id="open-video" target="_blank" rel="noopener noreferrer">새 창에서 보기 <svg class="icon"><use href="#external"/></svg></a>
+        </div>
+        <h1 tabindex="-1"></h1>
+        <p id="safety" hidden></p>
+        <h2 id="role-prompt">누구 입장에서 쓸까요?</h2>
+        <div id="roles" role="group" aria-labelledby="role-prompt"></div>
+        <div class="actions">
+          <button data-step="1"><svg class="icon back"><use href="#arrow"/></svg>다시 고르기</button>
+          <button class="primary" data-step="3">다 봤어요<svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="think" class="spread" hidden>
+      <div class="paper prompts">
+        <h1 tabindex="-1"><svg class="icon"><use href="#bulb"/></svg><span id="perspective" class="marker"></span></h1>
+        <ol id="questions"></ol>
+        <label for="memo">떠오른 생각을 짧게 적어 봐요.</label>
+        <textarea id="memo" rows="2" placeholder="기억에 남는 말이나 장면은?" autocomplete="off"></textarea>
+      </div>
+      <div class="feelings">
+        <h2 id="feeling-prompt"><svg class="icon"><use href="#heart"/></svg>어떤 마음이 들었나요?</h2>
+        <p>마음 낱말을 여러 개 골라도 돼요.</p>
+        <div id="feelings" role="group" aria-labelledby="feeling-prompt"></div>
+        <div class="actions">
+          <button data-step="2"><svg class="icon back"><use href="#arrow"/></svg>다시 보기</button>
+          <button class="primary" data-step="4">일기 쓰기<svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="write" class="spread" hidden>
+      <div class="paper notebook">
+        <div class="identity">
+          <label>번호 <input id="number" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+          <label>이름 <input id="name" type="text" maxlength="12" autocomplete="off"></label>
+        </div>
+        <div class="day">
+          <span class="date"></span>
+          <div id="weather" role="group" aria-label="날씨"></div>
+        </div>
+        <label class="title-line">제목 <input id="title" type="text" maxlength="50" placeholder="일기 제목을 써요" autocomplete="off"></label>
+        <textarea id="story" rows="6" placeholder="오늘 무슨 일이 있었나요?" aria-label="일기 본문" autocomplete="off"></textarea>
+        <div class="counter"><span>200자 이상 써 봐요.</span><strong id="count"></strong></div>
+      </div>
+      <aside class="helper">
+        <h1 tabindex="-1"><svg aria-hidden="true"><use href="#pencil-pal"/></svg><span class="marker" id="i-am"></span></h1>
+        <div id="my-memo"></div>
+        <h2>마음 낱말 넣기</h2>
+        <div id="my-feelings" class="tools"></div>
+        <h2>문장 시작하기</h2>
+        <div id="starters" class="tools"></div>
+        <div class="actions">
+          <button data-step="3"><svg class="icon back"><use href="#arrow"/></svg>생각 열기</button>
+          <button class="primary" data-step="5">완성하기<svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="finish" hidden>
+      <article class="paper diary">
+        <div class="byline">
+          <div><span class="date"></span><span id="final-weather"></span></div>
+          <div id="author"></div>
+        </div>
+        <h1 tabindex="-1"><span class="marker" id="final-title"></span></h1>
+        <div class="context">
+          <span id="final-video"></span>
+          <strong id="final-role"></strong>
+        </div>
+        <div id="final-story"></div>
+        <div id="final-feelings"></div>
+      </article>
+      <div class="photo-actions">
+        <p><svg class="icon"><use href="#camera"/></svg>이 화면을 사진으로 찍어 선생님께 보내요</p>
+        <div class="actions">
+          <button data-step="4"><svg class="icon"><use href="#pen"/></svg>고치기</button>
+          <button class="primary" id="restart"><svg class="icon"><use href="#plus"/></svg>새 일기 쓰기</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">새 일기를 쓸까요?</h2>
+    <p>지금 쓴 글과 메모는 지워져요.<br>이름과 번호는 남겨 둘게요.</p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>취소</button>
+      <button value="reset" class="primary">새로 쓰기</button>
+    </form>
+  </dialog>
+</body>
+</html>
